@@ -76,6 +76,6 @@ Optional but recommended: **verify the domain** in GitHub (your profile → Sett
 2. Add the `google-site-verification=…` TXT record as a **new** TXT record.
 3. **URL Inspection →** `https://thenelipotproject.com/` **→ Request indexing.** Google updates the result in days to weeks.
 
-## 6. Retiring Netlify
+## 6. History
 
-The site was first published on Netlify (`thenelipotproject.netlify.app`). Once the domain works on GitHub, delete the Netlify project: Project configuration → General → Danger zone → **Delete project**. Netlify doesn't change any DNS, so deleting it doesn't affect the domain.
+The site was first published on Netlify. It moved to GitHub Pages on 2026-12-14 because Netlify's free plan forces a "Powered by Netlify" badge, and the Netlify project was deleted the same day.
