@@ -44,7 +44,7 @@ All of these are `const` arrays in the `<script>` block near the end of `index.h
 
 Contact:
 - **Book a call** goes to Calendly: `https://calendly.com/thenelipotproject/the-nelipot-project-consultation`.
-- **Contact form** opens the visitor's email app with a pre-filled message to jordan@thenelipotproject.com (`mailto:`), so it needs no backend.
+- **Contact form** posts to **Web3Forms** (free, 250 submissions a month), which emails each inquiry to jordan@thenelipotproject.com with reply-to set to the visitor. The access key is in the submit handler and is public by design. Manage it at web3forms.com, signed in as jordan@. If the service fails, the form falls back to opening the visitor's email app (`mailto:`). A hidden `botcheck` field filters spam bots.
 - **Instagram** is the `IG` constant.
 
 ## 4. Design rules
@@ -73,10 +73,9 @@ The DNS records and steps are in [DEPLOY.md](DEPLOY.md).
 | GitHub Pages instead of Netlify | Free with no "Powered by" badge (Netlify's free plan forces one). Works with A records at Squarespace, so the nameservers and email stay as they are |
 | Not Cloudflare Pages | Using the apex domain there requires moving the nameservers, which puts email at risk |
 | Not Vercel | The free plan doesn't allow commercial use |
-| `mailto:` form | No backend, no spam inbox, no cost. Upgrade path: Formspree or a similar form service |
+| Web3Forms for the contact form | A static site can't send email. Web3Forms is free, needs no account beyond Jordan's email, and filters spam. `mailto:` alone failed for visitors with no email app set up |
 
 ## 7. Possible next steps
 
-- Real form submissions (Formspree or similar) instead of `mailto:`.
 - Privacy-friendly analytics, if the team wants visitor numbers.
 - Google Search Console verification, so Google shows the favicon and description (see DEPLOY.md).

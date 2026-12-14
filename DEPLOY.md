@@ -66,7 +66,7 @@ Optional but recommended: **verify the domain** in GitHub (your profile → Sett
 - [ ] Every view works: home, about, services, case studies (Katjes, Royal Codes, Charlton) and contact.
 - [ ] Logo and photo strips scroll and swipe on a phone.
 - [ ] **Book a call** opens Calendly.
-- [ ] The contact form opens an email to jordan@thenelipotproject.com.
+- [ ] The contact form shows "thank you" and the inquiry arrives at jordan@thenelipotproject.com.
 - [ ] Instagram and LinkedIn links open the right profiles.
 - [ ] Email still works: send a test to jordan@thenelipotproject.com from another account and reply.
 
