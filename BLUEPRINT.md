@@ -8,7 +8,11 @@ The agency's storefront. It needs to show the work (case studies, client logos, 
 
 ```
 nelipot-site/
-├── index.html     the whole site: markup, CSS (<style>) and JS (<script>)
+├── index.html     the whole site: markup, CSS (<style>) and JS (<script>). The only page you edit
+├── build-pages.js generates the pages below from index.html: run it after every edit
+├── about/ services/ case-studies/ katjes-usa/ royal-codes/ charlton/ contact/
+│                  generated copies of index.html, each with its own title, description and canonical URL
+├── 404.html  sitemap.xml  robots.txt   (404 and sitemap are generated too)
 ├── favicon.ico
 ├── .nojekyll      tells GitHub Pages to serve files as they are, with no Jekyll build
 ├── CNAME          the custom domain for GitHub Pages (added at go-live)
@@ -22,7 +26,9 @@ nelipot-site/
 ├── README.md  BLUEPRINT.md  DEPLOY.md
 ```
 
-- **One page, many views.** Each view (`.view`) is a section of `index.html`. `route()` reads the URL hash (`#about`, `#katjes-usa` …) and shows the matching view, so links and the back button work with no server.
+- **Real pages, one source.** Each view (`.view`) is a section of `index.html`. `build-pages.js` writes a copy per view (`/about/index.html` …) with that page's own `<title>`, description and canonical URL, so Google indexes every section separately. In the browser, `route()` reads the path and shows the matching view; internal links switch views without reloading (History API), and the back button works. Old `#about`-style links redirect to `/about/`.
+- **Page titles and descriptions** live in the `PAGES` object in `index.html`. To add a page: add a `.view` section, add it to `pages` (nav) if it needs a tab, add it to `PAGES`, and run `node build-pages.js`.
+- `<base href="/">` makes every `img/…` path resolve from the site root on every page.
 - **Content as data.** Repeated content is stored in JS arrays and rendered into the page on load. To change content, edit the arrays and leave the HTML alone.
 - **One dependency.** The Inter font loads from Google Fonts. There are no other external scripts and no trackers.
 
@@ -78,4 +84,4 @@ The DNS records and steps are in [DEPLOY.md](DEPLOY.md).
 ## 7. Possible next steps
 
 - Privacy-friendly analytics, if the team wants visitor numbers.
-- Google Search Console verification, so Google shows the favicon and description (see DEPLOY.md).
+- Pre-render the JS-built content (services, case studies, bios) into the HTML, so search engines that don't run JavaScript can read it too. Google does run it.

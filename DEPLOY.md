@@ -16,12 +16,13 @@ We only change the website records: the `@` A/AAAA records and `www`.
 ## 1. Publish a change
 
 ```bash
+node build-pages.js
 git add -A
 git commit -m "Describe the change"
 git push
 ```
 
-GitHub Pages republishes in about a minute. You can watch it under the repo's **Actions** tab.
+`node build-pages.js` regenerates the per-section pages and the sitemap from `index.html`. Skip it and those pages keep the old version. GitHub Pages republishes in about a minute. You can watch it under the repo's **Actions** tab.
 To roll back, `git revert <commit>` and push.
 
 ## 2. Connect the domain

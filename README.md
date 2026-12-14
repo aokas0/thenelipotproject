@@ -2,7 +2,7 @@
 
 Source of **thenelipotproject.com**, the site of The Nelipot Project, a boutique social and marketing agency.
 
-It is a static site: one `index.html` (HTML, CSS and JS together) plus images. There is no build step, framework or server. It is hosted free on **GitHub Pages** from the `main` branch.
+It is a static site: one `index.html` (HTML, CSS and JS together) plus images. Each section also has its own real page (`/about/`, `/services/`, `/katjes-usa/` …), generated from `index.html` by `build-pages.js`. There is no build step, framework or server. It is hosted free on **GitHub Pages** from the `main` branch.
 
 | Doc | What it covers |
 |---|---|
@@ -11,9 +11,10 @@ It is a static site: one `index.html` (HTML, CSS and JS together) plus images. T
 
 ## Edit and publish
 
-1. Change `index.html` or the files in `img/`.
-2. Preview locally: `python -m http.server 8765`, then open http://localhost:8765.
-3. Publish:
+1. Change `index.html` or the files in `img/`. Never edit the generated `*/index.html`, `404.html` or `sitemap.xml`.
+2. Rebuild the pages: `node build-pages.js`.
+3. Preview locally: `python -m http.server 8765`, then open http://localhost:8765.
+4. Publish:
    ```bash
    git add -A
    git commit -m "Describe the change"
