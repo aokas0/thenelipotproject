@@ -69,6 +69,8 @@ Most text (services, case studies, team bios, testimonials, logos) lives in the 
 - The Google Business Profile already existed: verified, 5.0 stars, 9 reviews. Its website link was updated to the new site.
 - The site was split into real pages. Each section has its own URL, title, description and canonical. Old `#section` links redirect to the new paths.
 
+**Jordan's update (2026-12-24).** Brand logos reordered so similar brands are spread out, Walmart added and Monclos removed. "How we work" on the services page gained a fifth step, "month 4+ · ongoing support". Her zip was based on the original draft, so only her changes were merged into the live version.
+
 **Still open.**
 - Enforce HTTPS once the certificate is ready.
 - In Search Console, run URL inspection → Request indexing for `https://thenelipotproject.com/`.
